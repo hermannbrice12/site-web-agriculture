@@ -1,0 +1,22 @@
+version: "3"
+
+services:
+  backend:
+    build: ./src/Backend
+    container_name: backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./src/Backend:/app
+    environment:
+      - NODE_ENV=development
+
+  frontend:
+    build: ./src/Frontend
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src/Frontend:/app
+    environment:
+      - NODE_ENV=development
